@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 public class NoteActivityAspect {
     private static final Logger log = LoggerFactory.getLogger(NoteActivityAspect.class);
 
-    @Around("execution(public * com.bridgelabz.fundoonotes.service.NoteService.*(..))")
+    @Around("execution(public * com.bridgelabz.fundoonotes.service.impl.NoteServiceImpl.*(..))")
     public Object timeNoteService(ProceedingJoinPoint call) throws Throwable {
         long started = System.nanoTime();
         try {
@@ -24,9 +24,9 @@ public class NoteActivityAspect {
         }
     }
 
-    @AfterReturning("execution(* com.bridgelabz.fundoonotes.service.NoteService.create(..))"
-            + " || execution(* com.bridgelabz.fundoonotes.service.NoteService.update(..))"
-            + " || execution(* com.bridgelabz.fundoonotes.service.NoteService.delete(..))")
+    @AfterReturning("execution(* com.bridgelabz.fundoonotes.service.impl.NoteServiceImpl.create(..))"
+            + " || execution(* com.bridgelabz.fundoonotes.service.impl.NoteServiceImpl.update(..))"
+            + " || execution(* com.bridgelabz.fundoonotes.service.impl.NoteServiceImpl.delete(..))")
     public void noteChanged() {
         log.info("A note was created, updated, or moved to Trash");
     }
