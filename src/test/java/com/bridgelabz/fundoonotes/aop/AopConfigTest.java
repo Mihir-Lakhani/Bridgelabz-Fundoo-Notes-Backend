@@ -1,4 +1,8 @@
-package com.bridgelabz.fundoonotes;
+/*
+ * Checks the main behavior of aop config.
+ * JUnit checks the result for the given inputs.
+ */
+package com.bridgelabz.fundoonotes.aop;
 
 import com.bridgelabz.fundoonotes.service.NoteService;
 import org.junit.jupiter.api.Test;

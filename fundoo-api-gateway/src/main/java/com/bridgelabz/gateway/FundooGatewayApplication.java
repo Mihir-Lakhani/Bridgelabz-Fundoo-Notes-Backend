@@ -1,3 +1,7 @@
+/*
+ * Contains the fundoo gateway application code for Fundoo Notes.
+ * It is used when the application runs.
+ */
 package com.bridgelabz.gateway;
 
 import org.springframework.boot.SpringApplication;
@@ -17,6 +21,7 @@ public class FundooGatewayApplication {
     @Bean
     RouteLocator routes(RouteLocatorBuilder builder,
                         @Value("${fundoo.backend.url:http://localhost:8080}") String backendUrl) {
+        // Return the value produced by this step.
         return builder.routes()
                 .route("fundoo-api", route -> route.path("/api/**").uri(backendUrl))
                 .build();

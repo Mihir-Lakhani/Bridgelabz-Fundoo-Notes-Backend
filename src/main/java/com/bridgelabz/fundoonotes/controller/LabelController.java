@@ -1,3 +1,7 @@
+/*
+ * Receives HTTP requests for label.
+ * It passes request data to the service and returns a response.
+ */
 package com.bridgelabz.fundoonotes.controller;
 
 import com.bridgelabz.fundoonotes.dto.LabelRequest;
@@ -27,6 +31,7 @@ public class LabelController {
     @PostMapping
     public ResponseEntity<LabelResponse> create(@Valid @RequestBody LabelRequest request,
                                                 @AuthenticationPrincipal Jwt jwt) {
+        // Send this HTTP response.
         return ResponseEntity.status(HttpStatus.CREATED).body(service.create(request.name(), jwt.getSubject()));
     }
 
@@ -36,6 +41,7 @@ public class LabelController {
     }
 
     @DeleteMapping("/{id}")
+    // Remove the requested item.
     public ResponseEntity<Void> delete(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
         service.delete(id, jwt.getSubject());
         return ResponseEntity.noContent().build();

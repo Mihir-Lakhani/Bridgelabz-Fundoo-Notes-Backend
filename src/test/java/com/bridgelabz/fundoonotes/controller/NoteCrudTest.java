@@ -1,4 +1,8 @@
-package com.bridgelabz.fundoonotes;
+/*
+ * Checks the main behavior of note crud.
+ * JUnit checks the result for the given inputs.
+ */
+package com.bridgelabz.fundoonotes.controller;
 
 import com.bridgelabz.fundoonotes.repository.AccountTokenRepository;
 import org.junit.jupiter.api.Test;
@@ -140,6 +144,7 @@ class NoteCrudTest {
                 .andExpect(status().isOk()).andExpect(jsonPath("$.reminderAt").doesNotExist());
     }
 
+    // Create an account and sign in for this test.
     private String registerAndLogin(String email) throws Exception {
         mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"name\":\"Student\",\"email\":\"" + email + "\",\"password\":\"password123\"}"))
@@ -153,6 +158,7 @@ class NoteCrudTest {
         String response = mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"email\":\"" + email + "\",\"password\":\"password123\"}"))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        // Return the value produced by this step.
         return "Bearer " + json.readTree(response).get("token").asText();
     }
 }

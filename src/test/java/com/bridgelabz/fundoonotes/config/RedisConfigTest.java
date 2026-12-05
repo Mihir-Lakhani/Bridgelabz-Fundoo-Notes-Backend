@@ -1,4 +1,8 @@
-package com.bridgelabz.fundoonotes;
+/*
+ * Checks the main behavior of redis config.
+ * JUnit checks the result for the given inputs.
+ */
+package com.bridgelabz.fundoonotes.config;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +21,7 @@ class RedisConfigTest {
 
     @Test
     void redisProfileUsesRedisCacheManager() {
+        // Check that the result matches the expected behavior.
         assertInstanceOf(RedisCacheManager.class, cacheManager);
     }
 }

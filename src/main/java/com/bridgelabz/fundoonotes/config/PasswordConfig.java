@@ -1,3 +1,7 @@
+/*
+ * Sets up password for the app.
+ * Spring reads this setup when the application starts.
+ */
 package com.bridgelabz.fundoonotes.config;
 
 import org.springframework.context.annotation.Bean;

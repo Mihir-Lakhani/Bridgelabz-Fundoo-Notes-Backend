@@ -1,3 +1,7 @@
+/*
+ * Receives HTTP requests for note import.
+ * It passes request data to the service and returns a response.
+ */
 package com.bridgelabz.fundoonotes.controller;
 
 import java.nio.file.Files;
@@ -29,6 +33,7 @@ public class NoteImportController {
     }
 
     @PostMapping(value = "/import", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    // Read notes from the uploaded CSV file.
     public Map<String, String> importCsv(@RequestParam MultipartFile file,
                                          @AuthenticationPrincipal Jwt jwt) throws Exception {
         if (file.isEmpty()) throw new IllegalArgumentException("CSV file is empty");
@@ -41,6 +46,7 @@ public class NoteImportController {
                     .addString("request", UUID.randomUUID().toString())
                     .toJobParameters();
             var result = launcher.run(importJob, parameters);
+            // Stop when this request is not valid.
             if (!result.getStatus().toString().equals("COMPLETED")) {
                 throw new IllegalArgumentException("CSV import failed");
             }

@@ -1,3 +1,7 @@
+/*
+ * Stores label data in the database.
+ * JPA maps these fields to database columns.
+ */
 package com.bridgelabz.fundoonotes.entity;
 
 import jakarta.persistence.Column;
@@ -16,6 +20,7 @@ public class Label {
     @ManyToOne(optional = false)
     private AppUser owner;
 
+    // Store the label and its owner.
     protected Label() { }
 
     public Label(String name, AppUser owner) {

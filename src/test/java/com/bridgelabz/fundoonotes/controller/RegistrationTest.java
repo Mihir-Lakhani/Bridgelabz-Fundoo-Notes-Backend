@@ -1,4 +1,8 @@
-package com.bridgelabz.fundoonotes;
+/*
+ * Checks the main behavior of registration.
+ * JUnit checks the result for the given inputs.
+ */
+package com.bridgelabz.fundoonotes.controller;
 
 import com.bridgelabz.fundoonotes.repository.UserRepository;
 import org.junit.jupiter.api.Test;
@@ -25,6 +29,7 @@ class RegistrationTest {
                 """;
         mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isCreated());
+        // Check that the result matches the expected behavior.
         assertNotEquals("password123", users.findByEmail("mihir@example.com").orElseThrow().getPassword());
         mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isBadRequest());

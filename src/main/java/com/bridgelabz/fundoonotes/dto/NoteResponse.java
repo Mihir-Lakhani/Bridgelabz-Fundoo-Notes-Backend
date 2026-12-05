@@ -1,3 +1,7 @@
+/*
+ * Carries note response data between the API and the app.
+ * The API uses these fields in a request or response.
+ */
 package com.bridgelabz.fundoonotes.dto;
 
 import com.bridgelabz.fundoonotes.entity.Note;

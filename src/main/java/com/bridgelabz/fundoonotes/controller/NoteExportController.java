@@ -1,3 +1,7 @@
+/*
+ * Receives HTTP requests for note export.
+ * It passes request data to the service and returns a response.
+ */
 package com.bridgelabz.fundoonotes.controller;
 
 import java.nio.file.Files;
@@ -28,6 +32,7 @@ public class NoteExportController {
     }
 
     @GetMapping(value = "/export", produces = "text/csv")
+    // Write the user's notes into CSV format.
     public ResponseEntity<byte[]> exportCsv(@AuthenticationPrincipal Jwt jwt) throws Exception {
         Path temporaryFile = Files.createTempFile("fundoo-export-", ".csv");
         try {
@@ -37,6 +42,7 @@ public class NoteExportController {
                     .addString("request", UUID.randomUUID().toString())
                     .toJobParameters();
             var result = launcher.run(exportJob, parameters);
+            // Stop when this request is not valid.
             if (!result.getStatus().toString().equals("COMPLETED")) {
                 throw new IllegalArgumentException("CSV export failed");
             }

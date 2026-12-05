@@ -1,3 +1,7 @@
+/*
+ * Sets up security for the app.
+ * Spring reads this setup when the application starts.
+ */
 package com.bridgelabz.fundoonotes.config;
 
 import com.bridgelabz.fundoonotes.repository.UserRepository;
@@ -42,6 +46,7 @@ public class SecurityConfig {
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/api/**", configuration);
+        // Return the value produced by this step.
         return source;
     }
 
@@ -58,6 +63,7 @@ public class SecurityConfig {
     AuthenticationManager authenticationManager(UserDetailsService userDetails, PasswordEncoder passwords) {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetails);
         provider.setPasswordEncoder(passwords);
+        // Create the object needed for this request.
         return new ProviderManager(provider);
     }
 
@@ -66,6 +72,7 @@ public class SecurityConfig {
         if (secret.isBlank()) {
             byte[] temporaryKey = new byte[32];
             new SecureRandom().nextBytes(temporaryKey);
+            // Create the object needed for this request.
             return new SecretKeySpec(temporaryKey, "HmacSHA256");
         }
         return new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
@@ -76,6 +83,7 @@ public class SecurityConfig {
 
     @Bean
     JwtDecoder jwtDecoder(SecretKey key) {
+        // Return the value produced by this step.
         return NimbusJwtDecoder.withSecretKey(key).macAlgorithm(MacAlgorithm.HS256).build();
     }
 

@@ -1,3 +1,7 @@
+/*
+ * Receives HTTP requests for auth.
+ * It passes request data to the service and returns a response.
+ */
 package com.bridgelabz.fundoonotes.controller;
 
 import com.bridgelabz.fundoonotes.dto.RegisterRequest;
@@ -28,6 +32,7 @@ public class AuthController {
     }
 
     @PostMapping("/register")
+    // Save a new user after checking the email.
     public ResponseEntity<Map<String, Long>> register(@Valid @RequestBody RegisterRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("id", service.register(request)));
     }
@@ -38,6 +43,7 @@ public class AuthController {
     }
 
     @PostMapping("/verify")
+    // Mark the account as verified when the token is valid.
     public ResponseEntity<Void> verify(@Valid @RequestBody TokenRequest request) {
         accounts.verify(request.token());
         return ResponseEntity.noContent().build();
@@ -46,6 +52,7 @@ public class AuthController {
     @PostMapping("/resend-verification")
     public ResponseEntity<Void> resendVerification(@Valid @RequestBody EmailRequest request) {
         accounts.resendVerification(request.email());
+        // Send this HTTP response.
         return ResponseEntity.accepted().build();
     }
 
@@ -56,6 +63,7 @@ public class AuthController {
     }
 
     @PostMapping("/reset-password")
+    // Replace the old password with the new encoded one.
     public ResponseEntity<Void> reset(@Valid @RequestBody ResetPasswordRequest request) {
         accounts.resetPassword(request.token(), request.password());
         return ResponseEntity.noContent().build();

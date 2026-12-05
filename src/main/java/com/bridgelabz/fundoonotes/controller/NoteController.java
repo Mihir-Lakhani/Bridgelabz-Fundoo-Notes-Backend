@@ -1,3 +1,7 @@
+/*
+ * Receives HTTP requests for note.
+ * It passes request data to the service and returns a response.
+ */
 package com.bridgelabz.fundoonotes.controller;
 
 import com.bridgelabz.fundoonotes.dto.NoteRequest;
@@ -31,6 +35,7 @@ public class NoteController {
     }
 
     @PostMapping
+    // Create a new item for the signed-in user.
     public ResponseEntity<NoteResponse> create(@Valid @RequestBody NoteRequest request,
                                                @AuthenticationPrincipal Jwt jwt) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.create(request, jwt.getSubject()));
@@ -40,6 +45,7 @@ public class NoteController {
     public List<NoteResponse> list(@RequestParam(required = false) String search,
                                    @RequestParam(required = false) String label,
                                    @AuthenticationPrincipal Jwt jwt) {
+        // Return the value produced by this step.
         return service.list(jwt.getSubject(), search, label);
     }
 
@@ -49,6 +55,7 @@ public class NoteController {
     }
 
     @GetMapping("/{id}")
+    // Find and return the requested item.
     public NoteResponse get(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
         return service.get(id, jwt.getSubject());
     }
@@ -60,6 +67,7 @@ public class NoteController {
     }
 
     @DeleteMapping("/{id}")
+    // Remove the requested item.
     public ResponseEntity<Void> delete(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
         service.delete(id, jwt.getSubject());
         return ResponseEntity.noContent().build();
@@ -68,6 +76,7 @@ public class NoteController {
     @PatchMapping("/{id}/{state}")
     public NoteResponse state(@PathVariable Long id, @PathVariable String state,
                               @RequestBody StateRequest request, @AuthenticationPrincipal Jwt jwt) {
+        // Return the value produced by this step.
         return service.setState(id, state, request.enabled(), jwt.getSubject());
     }
 
@@ -77,6 +86,7 @@ public class NoteController {
         return ResponseEntity.noContent().build();
     }
 
+    // Read the enabled value sent by the client.
     public record StateRequest(boolean enabled) { }
 
     @PutMapping("/{id}/labels/{labelId}")
@@ -86,6 +96,7 @@ public class NoteController {
     }
 
     @DeleteMapping("/{id}/labels/{labelId}")
+    // Detach this label from the note.
     public NoteResponse removeLabel(@PathVariable Long id, @PathVariable Long labelId,
                                     @AuthenticationPrincipal Jwt jwt) {
         return service.removeLabel(id, labelId, jwt.getSubject());
@@ -94,6 +105,7 @@ public class NoteController {
     @PutMapping("/{id}/reminder")
     public NoteResponse setReminder(@PathVariable Long id, @Valid @RequestBody ReminderRequest request,
                                     @AuthenticationPrincipal Jwt jwt) {
+        // Return the value produced by this step.
         return service.setReminder(id, request.reminderAt(), jwt.getSubject());
     }
 

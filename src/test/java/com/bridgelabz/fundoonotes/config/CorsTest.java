@@ -1,4 +1,8 @@
-package com.bridgelabz.fundoonotes;
+/*
+ * Checks the main behavior of cors.
+ * JUnit checks the result for the given inputs.
+ */
+package com.bridgelabz.fundoonotes.config;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

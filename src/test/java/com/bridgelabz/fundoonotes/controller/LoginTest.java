@@ -1,4 +1,8 @@
-package com.bridgelabz.fundoonotes;
+/*
+ * Checks the main behavior of login.
+ * JUnit checks the result for the given inputs.
+ */
+package com.bridgelabz.fundoonotes.controller;
 
 import com.bridgelabz.fundoonotes.entity.AccountToken;
 import com.bridgelabz.fundoonotes.repository.AccountTokenRepository;
@@ -45,6 +49,7 @@ class LoginTest {
         String response = mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
                 .content(credentials)).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         String token = json.readTree(response).get("token").asText();
+        // Check that the result matches the expected behavior.
         assertEquals("login@example.com", jwtDecoder.decode(token).getSubject());
 
         mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)

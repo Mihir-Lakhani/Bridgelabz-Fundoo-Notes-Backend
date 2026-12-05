@@ -1,3 +1,7 @@
+/*
+ * Contains the api exception handler code for Fundoo Notes.
+ * It is used when the application runs.
+ */
 package com.bridgelabz.fundoonotes.exception;
 
 import java.util.Map;
@@ -18,6 +22,7 @@ public class ApiExceptionHandler {
     }
 
     @ExceptionHandler(BadCredentialsException.class)
+    // Return a clear message for an incorrect login.
     public ResponseEntity<Map<String, String>> badCredentials() {
         return ResponseEntity.status(401).body(Map.of("error", "Invalid email or password"));
     }
@@ -28,6 +33,7 @@ public class ApiExceptionHandler {
     }
 
     @ExceptionHandler(MailException.class)
+    // Report that SMTP is not configured.
     public ResponseEntity<Map<String, String>> mailUnavailable() {
         return ResponseEntity.status(503).body(Map.of("error", "Email service is unavailable. Check SMTP settings."));
     }

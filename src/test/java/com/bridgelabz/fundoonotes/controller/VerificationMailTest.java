@@ -1,4 +1,8 @@
-package com.bridgelabz.fundoonotes;
+/*
+ * Checks the main behavior of verification mail.
+ * JUnit checks the result for the given inputs.
+ */
+package com.bridgelabz.fundoonotes.controller;
 
 import com.bridgelabz.fundoonotes.repository.UserRepository;
 import org.junit.jupiter.api.Test;
@@ -28,6 +32,7 @@ class VerificationMailTest {
                         {"name":"Mihir","email":"no-mail@example.com","password":"password123"}
                         """))
                 .andExpect(status().isServiceUnavailable());
+        // Check that the result matches the expected behavior.
         assertFalse(users.existsByEmail("no-mail@example.com"));
     }
 }

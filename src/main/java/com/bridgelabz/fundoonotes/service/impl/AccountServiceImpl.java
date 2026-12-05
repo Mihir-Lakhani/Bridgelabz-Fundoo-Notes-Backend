@@ -1,3 +1,7 @@
+/*
+ * Handles the account logic.
+ * It uses repositories and other services to do this work.
+ */
 package com.bridgelabz.fundoonotes.service.impl;
 
 import com.bridgelabz.fundoonotes.service.AccountService;
@@ -22,6 +26,7 @@ public class AccountServiceImpl implements AccountService {
     private final MailService mail;
     private final String frontendUrl;
 
+    // Connect token handling to the database and mail service.
     public AccountServiceImpl(AccountTokenRepository tokens, UserRepository users,
                           PasswordEncoder passwordEncoder, MailService mail,
                           @Value("${fundoo.frontend.url:http://localhost:5173}") String frontendUrl) {
@@ -33,6 +38,7 @@ public class AccountServiceImpl implements AccountService {
     }
 
     @Override
+    // Create a verification link and email it to the user.
     public void sendVerification(AppUser user) {
         String token = issue(user, AccountToken.Purpose.VERIFY);
         String link = frontendUrl + "/verify?token=" + token;
@@ -42,6 +48,7 @@ public class AccountServiceImpl implements AccountService {
 
     @Transactional
     @Override
+    // Send another link only for an unverified account.
     public void resendVerification(String email) {
         users.findByEmail(email).filter(user -> !user.isVerified()).ifPresent(this::sendVerification);
     }
@@ -57,6 +64,7 @@ public class AccountServiceImpl implements AccountService {
     }
 
     @Override
+    // Email a reset token when the account exists.
     public void forgotPassword(String email) {
         users.findByEmail(email).ifPresent(user -> {
             String token = issue(user, AccountToken.Purpose.RESET);
@@ -66,6 +74,7 @@ public class AccountServiceImpl implements AccountService {
 
     @Transactional
     @Override
+    // Save a new password after checking the reset token.
     public void resetPassword(String value, String newPassword) {
         AccountToken token = validToken(value, AccountToken.Purpose.RESET);
         AppUser user = token.getUser();
@@ -74,6 +83,7 @@ public class AccountServiceImpl implements AccountService {
         tokens.delete(token);
     }
 
+    // Create a short-lived token for this account action.
     private String issue(AppUser user, AccountToken.Purpose purpose) {
         String value = UUID.randomUUID().toString();
         tokens.save(new AccountToken(value, purpose, Instant.now().plus(15, ChronoUnit.MINUTES), user));
@@ -83,6 +93,7 @@ public class AccountServiceImpl implements AccountService {
     private AccountToken validToken(String value, AccountToken.Purpose purpose) {
         AccountToken token = tokens.findById(value)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid token"));
+        // The token must match this action and still be valid.
         if (token.getPurpose() != purpose || !token.getExpiresAt().isAfter(Instant.now())) {
             throw new IllegalArgumentException("Invalid or expired token");
         }

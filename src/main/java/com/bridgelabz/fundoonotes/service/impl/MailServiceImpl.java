@@ -1,3 +1,7 @@
+/*
+ * Handles the mail logic.
+ * It uses repositories and other services to do this work.
+ */
 package com.bridgelabz.fundoonotes.service.impl;
 
 import com.bridgelabz.fundoonotes.service.MailService;
@@ -26,6 +30,7 @@ public class MailServiceImpl implements MailService {
     }
 
     @Override
+    // Send the email with the configured sender.
     public void send(String to, String subject, String body) {
         JavaMailSender mailSender = sender.getIfAvailable();
         if (mailSender == null) {

@@ -1,3 +1,7 @@
+/*
+ * Handles the note csv export logic.
+ * The controller calls these operations for this feature.
+ */
 package com.bridgelabz.fundoonotes.service;
 
 import com.bridgelabz.fundoonotes.entity.AppUser;
@@ -23,6 +27,7 @@ public class NoteCsvExportService {
         this.users = users;
     }
 
+    // Return a CSV download to the browser.
     public void exportFile(Path file, String email) throws IOException {
         AppUser user = users.findByEmail(email)
                 .orElseThrow(() -> new NoSuchElementException("User not found"));
@@ -30,6 +35,7 @@ public class NoteCsvExportService {
              CSVPrinter csv = CSVFormat.DEFAULT.builder().setHeader("title", "description")
                      .get().print(writer)) {
             for (Note note : notes.findByOwnerId(user.getId())) {
+                // A note in Trash cannot be changed here.
                 if (!note.isTrashed()) {
                     csv.printRecord(note.getTitle(), note.getDescription());
                 }

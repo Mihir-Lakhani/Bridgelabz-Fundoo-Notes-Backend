@@ -1,3 +1,7 @@
+/*
+ * Handles the reminder notification logic.
+ * The controller calls these operations for this feature.
+ */
 package com.bridgelabz.fundoonotes.service;
 
 import com.bridgelabz.fundoonotes.entity.Note;
@@ -19,6 +23,7 @@ public class ReminderNotificationService {
     }
 
     @Scheduled(fixedDelay = 60000)
+    // Email reminders whose due time has passed.
     public void sendDueReminders() {
         for (Note note : notes.findByReminderAtLessThanEqualAndReminderSentFalseAndTrashedFalse(Instant.now())) {
             mail.send(note.getOwner().getEmail(), "Note reminder", note.getTitle());

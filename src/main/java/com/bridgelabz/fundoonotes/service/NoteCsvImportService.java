@@ -1,3 +1,7 @@
+/*
+ * Handles the note csv import logic.
+ * The controller calls these operations for this feature.
+ */
 package com.bridgelabz.fundoonotes.service;
 
 import com.bridgelabz.fundoonotes.entity.AppUser;
@@ -26,6 +30,7 @@ public class NoteCsvImportService {
         this.users = users;
     }
 
+    // Pass the uploaded CSV file to the import service.
     public void importFile(Path file, String email) throws IOException {
         AppUser owner = users.findByEmail(email)
                 .orElseThrow(() -> new NoSuchElementException("User not found"));
@@ -33,6 +38,7 @@ public class NoteCsvImportService {
         try (Reader reader = Files.newBufferedReader(file);
              CSVParser csv = CSVFormat.DEFAULT.builder().setHeader().setSkipHeaderRecord(true)
                      .get().parse(reader)) {
+            // Stop when this request is not valid.
             if (!csv.getHeaderNames().equals(List.of("title", "description"))) {
                 throw new IllegalArgumentException("CSV header must be title,description");
             }

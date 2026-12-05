@@ -1,3 +1,7 @@
+/*
+ * Handles the rabbit reminder publisher logic.
+ * The controller calls these operations for this feature.
+ */
 package com.bridgelabz.fundoonotes.service;
 
 import com.bridgelabz.fundoonotes.config.RabbitMqConfig;
@@ -21,6 +25,7 @@ public class RabbitReminderPublisher {
     }
 
     @Scheduled(fixedDelay = 60000)
+    // Queue reminders whose due time has passed.
     public void publishDueReminders() {
         for (Note note : notes.findByReminderAtLessThanEqualAndReminderQueuedFalseAndReminderSentFalseAndTrashedFalse(Instant.now())) {
             rabbit.convertAndSend(RabbitMqConfig.REMINDER_QUEUE, note.getId().toString());

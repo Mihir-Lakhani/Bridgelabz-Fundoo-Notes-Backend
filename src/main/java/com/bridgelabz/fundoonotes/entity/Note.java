@@ -1,3 +1,7 @@
+/*
+ * Stores note data in the database.
+ * JPA maps these fields to database columns.
+ */
 package com.bridgelabz.fundoonotes.entity;
 
 import jakarta.persistence.Column;
@@ -32,6 +36,7 @@ public class Note {
     @ManyToOne(optional = false)
     private AppUser owner;
 
+    // Store the note text and its owner.
     protected Note() { }
 
     public Note(String title, String description, AppUser owner) {
@@ -41,6 +46,7 @@ public class Note {
     }
 
     public Long getId() { return id; }
+    // Return the note title.
     public String getTitle() { return title; }
     public String getDescription() { return description; }
     public boolean isPinned() { return pinned; }
@@ -48,6 +54,7 @@ public class Note {
     public boolean isTrashed() { return trashed; }
     public Instant getTrashedAt() { return trashedAt; }
     public void setTrashedAt(Instant trashedAt) { this.trashedAt = trashedAt; }
+    // Return the current reminder time.
     public Instant getReminderAt() { return reminderAt; }
     public boolean isReminderSent() { return reminderSent; }
     public boolean isReminderQueued() { return reminderQueued; }
@@ -55,6 +62,7 @@ public class Note {
     public Set<Label> getLabels() { return labels; }
     public void setTitle(String title) { this.title = title; }
     public void setDescription(String description) { this.description = description; }
+    // Set the time and reset the delivery flags.
     public void setReminderAt(Instant reminderAt) {
         this.reminderAt = reminderAt;
         this.reminderSent = false;
@@ -66,6 +74,7 @@ public class Note {
         this.reminderSent = true;
         this.reminderQueued = false;
     }
+    // Record whether this reminder is waiting in the queue.
     public void setReminderQueued(boolean reminderQueued) { this.reminderQueued = reminderQueued; }
     public void setPinned(boolean pinned) { this.pinned = pinned; }
     public void setArchived(boolean archived) { this.archived = archived; }

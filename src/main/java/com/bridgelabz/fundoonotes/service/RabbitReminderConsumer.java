@@ -1,3 +1,7 @@
+/*
+ * Handles the rabbit reminder consumer logic.
+ * The controller calls these operations for this feature.
+ */
 package com.bridgelabz.fundoonotes.service;
 
 import com.bridgelabz.fundoonotes.config.RabbitMqConfig;
@@ -20,6 +24,7 @@ public class RabbitReminderConsumer {
     }
 
     @RabbitListener(queues = RabbitMqConfig.REMINDER_QUEUE)
+    // Send the reminder message for this note.
     public void sendReminder(String noteId) {
         Note note = notes.findById(Long.valueOf(noteId)).orElse(null);
         if (note == null || note.isTrashed() || note.isReminderSent()

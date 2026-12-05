@@ -1,3 +1,7 @@
+/*
+ * Handles the label logic.
+ * It uses repositories and other services to do this work.
+ */
 package com.bridgelabz.fundoonotes.service.impl;
 
 import com.bridgelabz.fundoonotes.service.LabelService;
@@ -26,6 +30,7 @@ public class LabelServiceImpl implements LabelService {
         this.users = users;
     }
 
+    // Find the user who owns this data.
     private AppUser owner(String email) {
         return users.findByEmail(email).orElseThrow(() -> new NoSuchElementException("User not found"));
     }
@@ -35,6 +40,7 @@ public class LabelServiceImpl implements LabelService {
     public LabelResponse create(String name, String email) {
         AppUser user = owner(email);
         String cleanName = name.trim();
+        // Stop when this request is not valid.
         if (labels.existsByOwnerIdAndNameIgnoreCase(user.getId(), cleanName)) {
             throw new IllegalArgumentException("Label already exists");
         }
@@ -43,6 +49,7 @@ public class LabelServiceImpl implements LabelService {
 
     @Cacheable(cacheNames = "labels", key = "#email")
     @Override
+    // Read the items that belong to this user.
     public List<LabelResponse> list(String email) {
         return labels.findByOwnerId(owner(email).getId()).stream().map(LabelResponse::from).toList();
     }
@@ -53,6 +60,7 @@ public class LabelServiceImpl implements LabelService {
         Long ownerId = owner(email).getId();
         Label label = labels.findByIdAndOwnerId(id, ownerId)
                 .orElseThrow(() -> new NoSuchElementException("Label not found"));
+        // Work through each matching item.
         for (Note note : notes.findByOwnerId(ownerId)) {
             if (note.getLabels().removeIf(existing -> existing.getId().equals(id))) {
                 notes.save(note);

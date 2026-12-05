@@ -1,3 +1,7 @@
+/*
+ * Stores account token data in the database.
+ * JPA maps these fields to database columns.
+ */
 package com.bridgelabz.fundoonotes.entity;
 
 import jakarta.persistence.Entity;
@@ -21,6 +25,7 @@ public class AccountToken {
     @ManyToOne(optional = false)
     private AppUser user;
 
+    // Store the token details for this account action.
     protected AccountToken() { }
 
     public AccountToken(String value, Purpose purpose, Instant expiresAt, AppUser user) {
@@ -30,6 +35,7 @@ public class AccountToken {
         this.user = user;
     }
 
+    // Return the token value.
     public String getValue() { return value; }
     public Purpose getPurpose() { return purpose; }
     public Instant getExpiresAt() { return expiresAt; }

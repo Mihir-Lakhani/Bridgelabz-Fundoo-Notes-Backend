@@ -1,4 +1,8 @@
-package com.bridgelabz.fundoonotes;
+/*
+ * Checks the main behavior of account recovery.
+ * JUnit checks the result for the given inputs.
+ */
+package com.bridgelabz.fundoonotes.controller;
 
 import com.bridgelabz.fundoonotes.entity.AccountToken;
 import com.bridgelabz.fundoonotes.repository.AccountTokenRepository;
@@ -34,6 +38,7 @@ class AccountRecoveryTest {
         mvc.perform(post("/api/auth/verify").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"token\":\"" + verifyToken + "\"}"))
                 .andExpect(status().isNoContent());
+        // Check that the result matches the expected behavior.
         assertTrue(users.findByEmail("recover@example.com").orElseThrow().isVerified());
         mvc.perform(post("/api/auth/verify").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"token\":\"" + verifyToken + "\"}"))
@@ -68,6 +73,7 @@ class AccountRecoveryTest {
         mvc.perform(post("/api/auth/resend-verification").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"email\":\"resend@example.com\"}"))
                 .andExpect(status().isAccepted());
+        // Check that the result matches the expected behavior.
         assertTrue(tokens.count() > before);
         mvc.perform(post("/api/auth/resend-verification").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"email\":\"missing@example.com\"}"))

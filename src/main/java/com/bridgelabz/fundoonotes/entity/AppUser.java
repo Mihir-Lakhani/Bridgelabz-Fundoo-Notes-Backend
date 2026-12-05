@@ -1,3 +1,7 @@
+/*
+ * Stores app user data in the database.
+ * JPA maps these fields to database columns.
+ */
 package com.bridgelabz.fundoonotes.entity;
 
 import jakarta.persistence.*;
@@ -15,6 +19,7 @@ public class AppUser {
     private String password;
     private boolean verified;
 
+    // Set the details for this new user.
     protected AppUser() { }
     public AppUser(String name, String email, String password) {
         this.name = name;
@@ -22,6 +27,7 @@ public class AppUser {
         this.password = password;
     }
     public Long getId() { return id; }
+    // Return the stored name.
     public String getName() { return name; }
     public String getEmail() { return email; }
     public String getPassword() { return password; }

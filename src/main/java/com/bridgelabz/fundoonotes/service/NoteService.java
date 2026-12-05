@@ -1,3 +1,7 @@
+/*
+ * Handles the note logic.
+ * The controller calls these operations for this feature.
+ */
 package com.bridgelabz.fundoonotes.service;
 
 import com.bridgelabz.fundoonotes.dto.NoteRequest;

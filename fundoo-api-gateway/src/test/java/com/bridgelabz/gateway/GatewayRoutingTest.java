@@ -1,3 +1,7 @@
+/*
+ * Checks the main behavior of gateway routing.
+ * JUnit checks the result for the given inputs.
+ */
 package com.bridgelabz.gateway;
 
 import com.sun.net.httpserver.HttpServer;
@@ -28,6 +32,7 @@ class GatewayRoutingTest {
     }
 
     @AfterAll
+    // Stop the test backend after the test finishes.
     static void stopBackend() {
         backend.stop(0);
     }
@@ -41,6 +46,7 @@ class GatewayRoutingTest {
 
         HttpResponse<String> response = HttpClient.newHttpClient()
                 .send(request, HttpResponse.BodyHandlers.ofString());
+        // Check that the result matches the expected behavior.
         assertEquals(200, response.statusCode());
         assertEquals("/api/notes Bearer test-token", response.body());
     }
@@ -57,6 +63,7 @@ class GatewayRoutingTest {
                 }
             });
             server.start();
+            // Return the value produced by this step.
             return server;
         } catch (Exception exception) {
             throw new IllegalStateException("Could not start the test backend", exception);

@@ -1,3 +1,7 @@
+/*
+ * Sets up rabbit mq for the app.
+ * Spring reads this setup when the application starts.
+ */
 package com.bridgelabz.fundoonotes.config;
 
 import org.springframework.amqp.core.Queue;
@@ -14,6 +18,7 @@ public class RabbitMqConfig {
 
     @Bean
     public Queue reminderQueue() {
+        // Create the object needed for this request.
         return new Queue(REMINDER_QUEUE, true);
     }
 }

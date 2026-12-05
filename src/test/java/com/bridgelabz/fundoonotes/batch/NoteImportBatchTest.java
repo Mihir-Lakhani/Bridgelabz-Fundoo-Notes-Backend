@@ -1,4 +1,8 @@
-package com.bridgelabz.fundoonotes;
+/*
+ * Checks the main behavior of note import batch.
+ * JUnit checks the result for the given inputs.
+ */
+package com.bridgelabz.fundoonotes.batch;
 
 import com.bridgelabz.fundoonotes.entity.AppUser;
 import com.bridgelabz.fundoonotes.repository.NoteRepository;
@@ -38,6 +42,7 @@ class NoteImportBatchTest {
 
         var result = launcher.run(importJob, parameters);
 
+        // Check that the result matches the expected behavior.
         assertEquals("COMPLETED", result.getStatus().toString());
         assertEquals(2, notes.findByOwnerId(user.getId()).size());
     }

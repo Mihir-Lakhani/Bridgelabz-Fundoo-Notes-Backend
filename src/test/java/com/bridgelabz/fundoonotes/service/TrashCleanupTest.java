@@ -1,4 +1,8 @@
-package com.bridgelabz.fundoonotes;
+/*
+ * Checks the main behavior of trash cleanup.
+ * JUnit checks the result for the given inputs.
+ */
+package com.bridgelabz.fundoonotes.service;
 
 import com.bridgelabz.fundoonotes.entity.AppUser;
 import com.bridgelabz.fundoonotes.entity.Note;
@@ -31,6 +35,7 @@ class TrashCleanupTest {
         recent.setTrashed(true);
         Long recentId = notes.save(recent).getId();
 
+        // Check that the result matches the expected behavior.
         assertEquals(1, cleanup.deleteExpiredTrash());
         assertTrue(notes.findById(oldId).isEmpty());
         assertTrue(notes.findById(recentId).isPresent());

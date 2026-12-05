@@ -1,3 +1,7 @@
+/*
+ * Handles the auth logic.
+ * It uses repositories and other services to do this work.
+ */
 package com.bridgelabz.fundoonotes.service.impl;
 
 import com.bridgelabz.fundoonotes.service.AuthService;
@@ -27,6 +31,7 @@ public class AuthServiceImpl implements AuthService {
     private final JwtEncoder jwtEncoder;
     private final AccountService accountService;
 
+    // Connect login and registration to their dependencies.
     public AuthServiceImpl(UserRepository users, PasswordEncoder passwordEncoder,
                        AuthenticationManager authenticationManager, JwtEncoder jwtEncoder,
                        AccountService accountService) {
@@ -39,6 +44,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Transactional
     @Override
+    // Save a new user after checking the email.
     public Long register(RegisterRequest request) {
         if (users.existsByEmail(request.email())) {
             throw new IllegalArgumentException("Email already registered");
@@ -47,6 +53,7 @@ public class AuthServiceImpl implements AuthService {
                 passwordEncoder.encode(request.password()));
         AppUser saved = users.save(user);
         accountService.sendVerification(saved);
+        // Return the value produced by this step.
         return saved.getId();
     }
 
@@ -58,6 +65,7 @@ public class AuthServiceImpl implements AuthService {
         JwtClaimsSet claims = JwtClaimsSet.builder().subject(request.email())
                 .issuedAt(now).expiresAt(now.plus(2, ChronoUnit.HOURS)).build();
         JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
+        // Return the signed login token.
         return jwtEncoder.encode(JwtEncoderParameters.from(header, claims)).getTokenValue();
     }
 }

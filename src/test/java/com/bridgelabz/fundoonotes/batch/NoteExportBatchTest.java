@@ -1,4 +1,8 @@
-package com.bridgelabz.fundoonotes;
+/*
+ * Checks the main behavior of note export batch.
+ * JUnit checks the result for the given inputs.
+ */
+package com.bridgelabz.fundoonotes.batch;
 
 import com.bridgelabz.fundoonotes.entity.AppUser;
 import com.bridgelabz.fundoonotes.entity.Note;
@@ -36,6 +40,7 @@ class NoteExportBatchTest {
         notes.save(trash);
         Path file = tempDir.resolve("notes.csv");
 
+        // Check that the result matches the expected behavior.
         assertEquals("COMPLETED", launcher.run(exportJob, parameters(file, source.getEmail()))
                 .getStatus().toString());
         assertEquals("COMPLETED", launcher.run(importJob, parameters(file, destination.getEmail()))
@@ -43,6 +48,7 @@ class NoteExportBatchTest {
         var copied = notes.findByOwnerId(destination.getId());
         assertEquals(1, copied.size());
         assertEquals("Plan, today", copied.getFirst().getTitle());
+        // Check that the result matches the expected behavior.
         assertEquals("Call \"Bob\"\nTomorrow", copied.getFirst().getDescription());
     }
 

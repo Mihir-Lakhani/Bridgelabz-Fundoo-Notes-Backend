@@ -1,3 +1,7 @@
+/*
+ * Handles the note logic.
+ * It uses repositories and other services to do this work.
+ */
 package com.bridgelabz.fundoonotes.service.impl;
 
 import com.bridgelabz.fundoonotes.service.NoteService;
@@ -26,6 +30,7 @@ public class NoteServiceImpl implements NoteService {
         this.labels = labels;
     }
 
+    // Find the user who owns this data.
     private AppUser owner(String email) {
         return users.findByEmail(email).orElseThrow(() -> new NoSuchElementException("User not found"));
     }
@@ -36,6 +41,7 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
+    // Create a new item for the signed-in user.
     public NoteResponse create(NoteRequest request, String email) {
         Note note = new Note(request.title(), request.description(), owner(email));
         return NoteResponse.from(notes.save(note));
@@ -55,6 +61,7 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
+    // Find and return the requested item.
     public NoteResponse get(Long id, String email) {
         Note note = ownedNote(id, email);
         if (note.isTrashed()) throw new NoSuchElementException("Note not found");
@@ -64,6 +71,7 @@ public class NoteServiceImpl implements NoteService {
     @Override
     public NoteResponse update(Long id, NoteRequest request, String email) {
         Note note = ownedNote(id, email);
+        // A note in Trash cannot be changed here.
         if (note.isTrashed()) throw new NoSuchElementException("Note not found");
         note.setTitle(request.title());
         note.setDescription(request.description());
@@ -76,6 +84,7 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
+    // List notes currently in Trash.
     public List<NoteResponse> trash(String email) {
         return notes.findByOwnerId(owner(email).getId()).stream()
                 .filter(Note::isTrashed).map(NoteResponse::from).toList();
@@ -84,6 +93,7 @@ public class NoteServiceImpl implements NoteService {
     @Override
     public NoteResponse setState(Long id, String state, boolean enabled, String email) {
         Note note = ownedNote(id, email);
+        // Choose the action requested by the caller.
         switch (state) {
             case "pin" -> note.setPinned(enabled);
             case "archive" -> note.setArchived(enabled);
@@ -94,6 +104,7 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
+    // Delete a note only after it reaches Trash.
     public void deletePermanently(Long id, String email) {
         Note note = ownedNote(id, email);
         if (!note.isTrashed()) throw new IllegalArgumentException("Move the note to trash first");
@@ -106,6 +117,7 @@ public class NoteServiceImpl implements NoteService {
         Label label = labels.findByIdAndOwnerId(labelId, owner(email).getId())
                 .orElseThrow(() -> new NoSuchElementException("Label not found"));
         note.getLabels().add(label);
+        // Save the note and return its new state.
         return NoteResponse.from(notes.save(note));
     }
 
@@ -117,6 +129,7 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
+    // Save a new reminder time for this note.
     public NoteResponse setReminder(Long id, Instant reminderAt, String email) {
         Note note = ownedNote(id, email);
         if (note.isTrashed()) throw new IllegalArgumentException("Restore the note before setting a reminder");
@@ -125,6 +138,7 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
+    // Clear the reminder from this note.
     public NoteResponse removeReminder(Long id, String email) {
         Note note = ownedNote(id, email);
         note.setReminderAt(null);

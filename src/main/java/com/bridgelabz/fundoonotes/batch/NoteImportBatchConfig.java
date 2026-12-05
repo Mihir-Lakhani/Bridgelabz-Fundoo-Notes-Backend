@@ -1,3 +1,7 @@
+/*
+ * Contains the note import batch config code for Fundoo Notes.
+ * It is used when the application runs.
+ */
 package com.bridgelabz.fundoonotes.batch;
 
 import com.bridgelabz.fundoonotes.service.NoteCsvImportService;
@@ -21,6 +25,7 @@ public class NoteImportBatchConfig {
                 .tasklet((contribution, context) -> {
                     var parameters = contribution.getStepExecution().getJobParameters();
                     importer.importFile(Path.of(parameters.getString("file")), parameters.getString("email"));
+                    // Return the value produced by this step.
                     return RepeatStatus.FINISHED;
                 }, transactions).build();
     }

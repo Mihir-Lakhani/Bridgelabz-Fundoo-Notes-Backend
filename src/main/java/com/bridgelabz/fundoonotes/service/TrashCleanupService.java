@@ -1,3 +1,7 @@
+/*
+ * Handles the trash cleanup logic.
+ * The controller calls these operations for this feature.
+ */
 package com.bridgelabz.fundoonotes.service;
 
 import com.bridgelabz.fundoonotes.entity.Note;
@@ -21,6 +25,7 @@ public class TrashCleanupService {
     }
 
     @Scheduled(cron = "0 0 2 * * *")
+    // Clear notes that passed the Trash retention time.
     public int deleteExpiredTrash() {
         Instant cutoff = Instant.now().minus(retentionDays, ChronoUnit.DAYS);
         List<Note> expired = notes.findByTrashedTrueAndTrashedAtBefore(cutoff);

@@ -1,3 +1,7 @@
+/*
+ * Handles the user logic.
+ * It uses repositories and other services to do this work.
+ */
 package com.bridgelabz.fundoonotes.service.impl;
 
 import com.bridgelabz.fundoonotes.service.UserService;
@@ -16,6 +20,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    // Read the current user's profile.
     public ProfileResponse profile(String email) {
         return response(findUser(email));
     }
@@ -24,6 +29,7 @@ public class UserServiceImpl implements UserService {
     public ProfileResponse updateName(String email, String name) {
         AppUser user = findUser(email);
         user.setName(name);
+        // Return the value produced by this step.
         return response(users.save(user));
     }
 

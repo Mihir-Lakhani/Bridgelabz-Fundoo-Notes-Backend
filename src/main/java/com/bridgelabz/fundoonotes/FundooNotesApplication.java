@@ -1,3 +1,7 @@
+/*
+ * Contains the fundoo notes application code for Fundoo Notes.
+ * It is used when the application runs.
+ */
 package com.bridgelabz.fundoonotes;
 
 import org.springframework.boot.SpringApplication;

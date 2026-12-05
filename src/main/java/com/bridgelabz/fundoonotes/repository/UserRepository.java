@@ -1,3 +1,7 @@
+/*
+ * Reads and writes user data.
+ * Spring Data creates the database queries used here.
+ */
 package com.bridgelabz.fundoonotes.repository;
 
 import com.bridgelabz.fundoonotes.entity.AppUser;

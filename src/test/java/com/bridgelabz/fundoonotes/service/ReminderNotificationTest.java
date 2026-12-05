@@ -1,4 +1,8 @@
-package com.bridgelabz.fundoonotes;
+/*
+ * Checks the main behavior of reminder notification.
+ * JUnit checks the result for the given inputs.
+ */
+package com.bridgelabz.fundoonotes.service;
 
 import com.bridgelabz.fundoonotes.entity.AppUser;
 import com.bridgelabz.fundoonotes.entity.Note;
@@ -33,6 +37,7 @@ class ReminderNotificationTest {
         reminders.sendDueReminders();
 
         Note sent = notes.findById(id).orElseThrow();
+        // Check that the result matches the expected behavior.
         assertTrue(sent.isReminderSent());
         assertNull(sent.getReminderAt());
         reminders.sendDueReminders();
@@ -49,6 +54,7 @@ class ReminderNotificationTest {
         new RabbitReminderConsumer(notes, mail).sendReminder(id.toString());
 
         Note sent = notes.findById(id).orElseThrow();
+        // Check that the result matches the expected behavior.
         assertTrue(sent.isReminderSent());
         assertNull(sent.getReminderAt());
     }
@@ -60,6 +66,7 @@ class ReminderNotificationTest {
         oldNote.setReminderAt(Instant.now().minusSeconds(60));
         oldNote.setReminderSent(true);
 
+        // Check that the result matches the expected behavior.
         assertNull(NoteResponse.from(oldNote).reminderAt());
     }
 }

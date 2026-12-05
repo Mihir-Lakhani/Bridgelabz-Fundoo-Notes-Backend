@@ -1,3 +1,7 @@
+/*
+ * Receives HTTP requests for user.
+ * It passes request data to the service and returns a response.
+ */
 package com.bridgelabz.fundoonotes.controller;
 
 import com.bridgelabz.fundoonotes.dto.ProfileResponse;
@@ -22,6 +26,7 @@ public class UserController {
     }
 
     @GetMapping("/me")
+    // Read the signed-in user's profile.
     public ProfileResponse me(@AuthenticationPrincipal Jwt jwt) {
         return service.profile(jwt.getSubject());
     }
