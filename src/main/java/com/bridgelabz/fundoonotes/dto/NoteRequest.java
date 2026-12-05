@@ -6,4 +6,5 @@ package com.bridgelabz.fundoonotes.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
+// These values are sent in an API request or response.
 public record NoteRequest(@NotBlank String title, String description) { }

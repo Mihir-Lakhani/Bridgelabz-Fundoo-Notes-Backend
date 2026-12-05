@@ -20,6 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class CorsTest {
     @Autowired MockMvc mvc;
 
+    // Check the behavior described by this test.
     @Test
     void allowedFrontendCanPreflightButProtectedApiStillNeedsJwt() throws Exception {
         mvc.perform(options("/api/notes")

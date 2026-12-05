@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+// Spring Data supplies the database methods for this type.
 public interface LabelRepository extends JpaRepository<Label, Long> {
     List<Label> findByOwnerId(Long ownerId);
     Optional<Label> findByIdAndOwnerId(Long id, Long ownerId);

@@ -1,6 +1,6 @@
 /*
  * Handles the note csv export logic.
- * The controller calls these operations for this feature.
+ * It writes the user's notes into a CSV download.
  */
 package com.bridgelabz.fundoonotes.service;
 

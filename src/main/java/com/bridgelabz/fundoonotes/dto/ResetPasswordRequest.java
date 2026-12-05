@@ -7,4 +7,5 @@ package com.bridgelabz.fundoonotes.dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+// These values are sent in an API request or response.
 public record ResetPasswordRequest(@NotBlank String token, @NotBlank @Size(min = 8) String password) { }

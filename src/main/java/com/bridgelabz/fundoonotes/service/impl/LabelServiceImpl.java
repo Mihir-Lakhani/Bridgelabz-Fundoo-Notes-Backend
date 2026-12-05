@@ -24,6 +24,7 @@ public class LabelServiceImpl implements LabelService {
     private final NoteRepository notes;
     private final UserRepository users;
 
+    // Connect label, note, and user data for label operations.
     public LabelServiceImpl(LabelRepository labels, NoteRepository notes, UserRepository users) {
         this.labels = labels;
         this.notes = notes;

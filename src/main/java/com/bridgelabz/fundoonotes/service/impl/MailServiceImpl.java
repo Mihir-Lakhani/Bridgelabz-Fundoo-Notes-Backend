@@ -1,6 +1,6 @@
 /*
  * Handles the mail logic.
- * It uses repositories and other services to do this work.
+ * It sends email through SMTP or writes it to the log in development.
  */
 package com.bridgelabz.fundoonotes.service.impl;
 
@@ -21,6 +21,7 @@ public class MailServiceImpl implements MailService {
     private final String from;
     private final boolean logOnly;
 
+    // Keep the mail sender and sender address ready for each email.
     public MailServiceImpl(ObjectProvider<JavaMailSender> sender,
                        @Value("${fundoo.mail.from:no-reply@localhost}") String from,
                        @Value("${fundoo.mail.log-only:false}") boolean logOnly) {

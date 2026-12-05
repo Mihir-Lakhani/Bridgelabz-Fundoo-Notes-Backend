@@ -1,6 +1,6 @@
 /*
  * Handles the rabbit reminder publisher logic.
- * The controller calls these operations for this feature.
+ * A scheduled task sends due note IDs to RabbitMQ.
  */
 package com.bridgelabz.fundoonotes.service;
 

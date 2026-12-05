@@ -69,6 +69,7 @@ public class Note {
         this.reminderQueued = false;
     }
     public void setReminderSent(boolean reminderSent) { this.reminderSent = reminderSent; }
+    // Clear the reminder time after the message has been sent.
     public void markReminderSent() {
         this.reminderAt = null;
         this.reminderSent = true;

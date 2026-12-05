@@ -8,4 +8,5 @@ import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotNull;
 import java.time.Instant;
 
+// These values are sent in an API request or response.
 public record ReminderRequest(@NotNull @Future Instant reminderAt) { }

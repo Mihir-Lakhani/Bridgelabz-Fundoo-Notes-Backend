@@ -11,4 +11,5 @@ import org.springframework.context.annotation.Profile;
 @Configuration
 @Profile("redis")
 @EnableCaching
+// Spring uses this setup when it creates its beans.
 public class RedisCacheConfig { }

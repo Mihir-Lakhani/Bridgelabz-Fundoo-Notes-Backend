@@ -26,6 +26,7 @@ public class NoteExportController {
     private final JobLauncher launcher;
     private final Job exportJob;
 
+    // Keep the CSV export service ready for downloads.
     public NoteExportController(JobLauncher launcher, @Qualifier("noteExportJob") Job exportJob) {
         this.launcher = launcher;
         this.exportJob = exportJob;

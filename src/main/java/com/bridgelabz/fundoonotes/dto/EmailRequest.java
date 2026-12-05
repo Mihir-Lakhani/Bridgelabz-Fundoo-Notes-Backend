@@ -7,4 +7,5 @@ package com.bridgelabz.fundoonotes.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
+// These values are sent in an API request or response.
 public record EmailRequest(@Email @NotBlank String email) { }

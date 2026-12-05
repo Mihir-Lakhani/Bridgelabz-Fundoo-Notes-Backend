@@ -29,6 +29,7 @@ public class LabelController {
     public LabelController(LabelService service) { this.service = service; }
 
     @PostMapping
+    // Create a label for the signed-in user.
     public ResponseEntity<LabelResponse> create(@Valid @RequestBody LabelRequest request,
                                                 @AuthenticationPrincipal Jwt jwt) {
         // Send this HTTP response.

@@ -16,6 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class AopConfigTest {
     @Autowired NoteService notes;
 
+    // Check the behavior described by this test.
     @Test
     void noteServiceIsWrappedByLoggingAspect() {
         assertTrue(AopUtils.isAopProxy(notes));

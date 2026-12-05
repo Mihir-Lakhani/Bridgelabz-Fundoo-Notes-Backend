@@ -26,6 +26,7 @@ class UserProfileTest {
     @Autowired ObjectMapper json;
     @Autowired AccountTokenRepository tokens;
 
+    // Check the behavior described by this test.
     @Test
     void onlyAuthenticatedUserCanReadAndUpdateOwnProfile() throws Exception {
         mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)

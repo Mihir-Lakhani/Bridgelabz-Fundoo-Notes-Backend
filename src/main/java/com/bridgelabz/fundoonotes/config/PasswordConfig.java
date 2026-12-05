@@ -10,6 +10,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
+// Spring uses this setup when it creates its beans.
 public class PasswordConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {

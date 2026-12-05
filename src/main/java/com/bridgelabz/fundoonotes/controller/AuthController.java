@@ -26,6 +26,7 @@ public class AuthController {
     private final AuthService service;
     private final AccountService accounts;
 
+    // Keep login and account services ready for these routes.
     public AuthController(AuthService service, AccountService accounts) {
         this.service = service;
         this.accounts = accounts;

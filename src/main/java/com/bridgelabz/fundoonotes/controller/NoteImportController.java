@@ -27,6 +27,7 @@ public class NoteImportController {
     private final JobLauncher launcher;
     private final Job importJob;
 
+    // Keep the CSV import service ready for uploads.
     public NoteImportController(JobLauncher launcher, @Qualifier("noteImportJob") Job importJob) {
         this.launcher = launcher;
         this.importJob = importJob;

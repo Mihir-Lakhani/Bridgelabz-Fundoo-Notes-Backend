@@ -1,6 +1,6 @@
 /*
  * Handles the rabbit reminder consumer logic.
- * The controller calls these operations for this feature.
+ * RabbitMQ calls it when a queued reminder is ready.
  */
 package com.bridgelabz.fundoonotes.service;
 

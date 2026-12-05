@@ -4,4 +4,5 @@
  */
 package com.bridgelabz.fundoonotes.dto;
 
+// These values are sent in an API request or response.
 public record ProfileResponse(Long id, String name, String email, boolean verified) { }

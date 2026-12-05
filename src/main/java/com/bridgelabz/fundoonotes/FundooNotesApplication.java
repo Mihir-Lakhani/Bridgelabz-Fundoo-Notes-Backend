@@ -10,6 +10,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
 @EnableScheduling
+// Start the Fundoo Notes application.
 public class FundooNotesApplication {
     public static void main(String[] args) {
         SpringApplication.run(FundooNotesApplication.class, args);

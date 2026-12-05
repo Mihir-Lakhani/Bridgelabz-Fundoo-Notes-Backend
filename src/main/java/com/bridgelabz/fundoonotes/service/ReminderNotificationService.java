@@ -1,6 +1,6 @@
 /*
  * Handles the reminder notification logic.
- * The controller calls these operations for this feature.
+ * A scheduled task sends due reminders when RabbitMQ is not used.
  */
 package com.bridgelabz.fundoonotes.service;
 

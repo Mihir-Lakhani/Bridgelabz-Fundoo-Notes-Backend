@@ -1,6 +1,6 @@
 /*
  * Handles the note csv import logic.
- * The controller calls these operations for this feature.
+ * It checks uploaded CSV rows and saves valid notes.
  */
 package com.bridgelabz.fundoonotes.service;
 
@@ -30,7 +30,7 @@ public class NoteCsvImportService {
         this.users = users;
     }
 
-    // Pass the uploaded CSV file to the import service.
+    // Read the uploaded file and find the account that owns its notes.
     public void importFile(Path file, String email) throws IOException {
         AppUser owner = users.findByEmail(email)
                 .orElseThrow(() -> new NoSuchElementException("User not found"));
@@ -38,7 +38,7 @@ public class NoteCsvImportService {
         try (Reader reader = Files.newBufferedReader(file);
              CSVParser csv = CSVFormat.DEFAULT.builder().setHeader().setSkipHeaderRecord(true)
                      .get().parse(reader)) {
-            // Stop when this request is not valid.
+            // Require the two columns expected by the importer.
             if (!csv.getHeaderNames().equals(List.of("title", "description"))) {
                 throw new IllegalArgumentException("CSV header must be title,description");
             }

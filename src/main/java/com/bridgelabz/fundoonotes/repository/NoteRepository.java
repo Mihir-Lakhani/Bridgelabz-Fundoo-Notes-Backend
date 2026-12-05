@@ -10,6 +10,7 @@ import java.util.Optional;
 import java.time.Instant;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+// Spring Data supplies the database methods for this type.
 public interface NoteRepository extends JpaRepository<Note, Long> {
     List<Note> findByOwnerId(Long ownerId);
     Optional<Note> findByIdAndOwnerId(Long id, Long ownerId);

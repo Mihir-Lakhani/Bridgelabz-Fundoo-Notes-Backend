@@ -23,6 +23,7 @@ class RabbitReminderPublisherTest {
     private final RabbitTemplate rabbit = mock(RabbitTemplate.class);
     private final RabbitReminderPublisher publisher = new RabbitReminderPublisher(notes, rabbit);
 
+    // Check the behavior described by this test.
     @Test
     void queuesDueNoteAndMarksItQueued() {
         Note note = new Note("Meeting", "Call team", new AppUser("Mihir", "m@example.com", "hash"));

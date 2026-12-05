@@ -10,6 +10,7 @@ import java.util.Set;
 import java.time.Instant;
 import java.util.stream.Collectors;
 
+// These values are sent in an API request or response.
 public record NoteResponse(Long id, String title, String description,
                            boolean pinned, boolean archived, boolean trashed,
                            Set<String> labels, Instant reminderAt) {

@@ -1,6 +1,6 @@
 /*
  * Handles the trash cleanup logic.
- * The controller calls these operations for this feature.
+ * A scheduled task removes notes left in Trash for too long.
  */
 package com.bridgelabz.fundoonotes.service;
 

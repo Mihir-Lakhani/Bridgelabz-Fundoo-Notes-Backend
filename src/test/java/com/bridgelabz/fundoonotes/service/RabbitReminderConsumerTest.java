@@ -19,6 +19,7 @@ class RabbitReminderConsumerTest {
     private final MailService mail = mock(MailService.class);
     private final RabbitReminderConsumer consumer = new RabbitReminderConsumer(notes, mail);
 
+    // Check the behavior described by this test.
     @Test
     void sendsDueReminderThenClearsIt() {
         AppUser user = new AppUser("Mihir", "mihir@example.com", "hash");

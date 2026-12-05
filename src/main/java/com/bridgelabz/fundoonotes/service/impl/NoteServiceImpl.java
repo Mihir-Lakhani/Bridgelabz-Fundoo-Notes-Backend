@@ -24,6 +24,7 @@ public class NoteServiceImpl implements NoteService {
     private final UserRepository users;
     private final LabelRepository labels;
 
+    // Connect note, user, and label data for note operations.
     public NoteServiceImpl(NoteRepository notes, UserRepository users, LabelRepository labels) {
         this.notes = notes;
         this.users = users;
@@ -69,6 +70,7 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
+    // Save changes only for an active note owned by this user.
     public NoteResponse update(Long id, NoteRequest request, String email) {
         Note note = ownedNote(id, email);
         // A note in Trash cannot be changed here.
@@ -79,6 +81,7 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
+    // Move the note to Trash rather than deleting it immediately.
     public void delete(Long id, String email) {
         setState(id, "trash", true, email);
     }
@@ -112,6 +115,7 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
+    // Attach a label that belongs to the same user.
     public NoteResponse addLabel(Long noteId, Long labelId, String email) {
         Note note = ownedNote(noteId, email);
         Label label = labels.findByIdAndOwnerId(labelId, owner(email).getId())

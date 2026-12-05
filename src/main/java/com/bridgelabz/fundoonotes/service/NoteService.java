@@ -9,6 +9,7 @@ import com.bridgelabz.fundoonotes.dto.NoteResponse;
 import java.time.Instant;
 import java.util.List;
 
+// The implementation provides these operations.
 public interface NoteService {
     NoteResponse create(NoteRequest request, String email);
     List<NoteResponse> list(String email, String search, String label);
