@@ -41,6 +41,38 @@ Each rebuilt UC has its own `feature/uc-*` branch from `develop` and a non-fast-
 | 17 | API Gateway | Forward `/api/**` through a separate application | Complete |
 | 18 | Integration checks | Test security, ownership, features, CSV, and gateway routing | Complete |
 
+## Endpoint list
+
+The backend defines **25 endpoint mappings**. The state mapping handles pin, archive, and trash, giving **27 usable actions**. The six auth endpoints are public; all others require `Authorization: Bearer <token>`.
+
+| Area | Method | Endpoint | Function |
+| --- | --- | --- | --- |
+| Account | POST | `/api/auth/register` | Register and send an email verification link |
+| Account | POST | `/api/auth/verify` | Verify an email address |
+| Account | POST | `/api/auth/resend-verification` | Send a new verification link |
+| Account | POST | `/api/auth/login` | Log in and receive a JWT |
+| Account | POST | `/api/auth/forgot-password` | Request a password reset email |
+| Account | POST | `/api/auth/reset-password` | Set a new password with a reset token |
+| Profile | GET | `/api/users/me` | View the signed-in user's profile |
+| Profile | PUT | `/api/users/me` | Update the user's name |
+| Notes | POST | `/api/notes` | Create a note |
+| Notes | GET | `/api/notes` | List active notes; optionally filter by `search` or `label` |
+| Notes | GET | `/api/notes/{id}` | View an owned note |
+| Notes | PUT | `/api/notes/{id}` | Update a note |
+| Notes | DELETE | `/api/notes/{id}` | Move a note to Trash |
+| Notes | GET | `/api/notes/trash` | List trashed notes |
+| Notes | PATCH | `/api/notes/{id}/{state}` | Pin, archive, or trash a note; use `enabled: false` to undo |
+| Notes | DELETE | `/api/notes/{id}/permanent` | Permanently delete a trashed note |
+| Labels | POST | `/api/labels` | Create a label |
+| Labels | GET | `/api/labels` | List the user's labels |
+| Labels | DELETE | `/api/labels/{id}` | Delete a label |
+| Labels | PUT | `/api/notes/{id}/labels/{labelId}` | Attach a label to a note |
+| Labels | DELETE | `/api/notes/{id}/labels/{labelId}` | Detach a label from a note |
+| Reminders | PUT | `/api/notes/{id}/reminder` | Set a reminder time |
+| Reminders | DELETE | `/api/notes/{id}/reminder` | Remove a reminder |
+| CSV | POST | `/api/notes/import` | Import notes from a CSV file |
+| CSV | GET | `/api/notes/export` | Export active notes to CSV |
+
 ## How the application fits together
 
 ```mermaid
